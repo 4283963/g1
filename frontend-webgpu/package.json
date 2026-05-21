@@ -1,0 +1,13 @@
+{
+  "name": "drone-webgpu-frontend",
+  "version": "1.0.0",
+  "description": "Industrial Drone Dispatch System with WebGPU Rendering",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -c-1",
+    "start": "npx http-server -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

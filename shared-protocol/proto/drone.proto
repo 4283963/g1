@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package drone;
+
+message Vector3 {
+    float x = 1;
+    float y = 2;
+    float z = 3;
+}
+
+message DroneState {
+    string id = 1;
+    Vector3 position = 2;
+    Vector3 velocity = 3;
+    float battery = 4;
+    uint64 timestamp = 5;
+}
+
+message DroneStateBatch {
+    repeated DroneState drones = 1;
+    uint64 batch_timestamp = 2;
+}
+
+message CollisionAlert {
+    string drone_a_id = 1;
+    string drone_b_id = 2;
+    Vector3 collision_point = 3;
+    float distance = 4;
+    uint64 timestamp = 5;
+}
+
+message CollisionAlertBatch {
+    repeated CollisionAlert alerts = 1;
+    uint64 batch_timestamp = 2;
+}
+
+message Waypoint {
+    Vector3 position = 1;
+    float speed = 2;
+}
+
+message TrajectoryUpdate {
+    string drone_id = 1;
+    repeated Waypoint waypoints = 2;
+    uint64 timestamp = 3;
+    float transition_duration = 4;
+}
+
+message TrajectoryUpdateBatch {
+    repeated TrajectoryUpdate updates = 1;
+    uint64 batch_timestamp = 2;
+}
+
+message CollisionFeedback {
+    string reporter_id = 1;
+    repeated CollisionAlert alerts = 2;
+    uint64 timestamp = 3;
+}
